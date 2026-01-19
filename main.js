@@ -30,4 +30,19 @@ export async function daftarFilm() {
 
 // fungsi untuk menambahkan film atau drama baru
 export async function tambahFilm(data) {
+  // ambil nilai dari form
+  const nis = document.getElementById('judul').value
+  const nama = document.getElementById('sinopsis').value
+  const kelas = document.getElementById('aktor').value
+  
+    // tambahkan data ke firestore
+  await addDoc(siswaCollection, {
+    judul: judul,
+    sinopsis: sinopsis,
+    aktor: aktor
+})
+
+ // alihkan ke halaman daftar siswa
+ window.location.href = 'daftar.html'
 }
+
