@@ -24,4 +24,6 @@ const app = initializeApp(firebaseConfig)
 const db = getFirestore(app)
 const siswaCollection = collection(db, "film")
 
-
+// fungsi untuk menampilkan daftar film dan drama
+export async function daftarFilm() {
+}
