@@ -20,3 +20,8 @@ const firebaseConfig = {
   messagingSenderId: "639827268939",
   appId: "1:639827268939:web:d52a83c6d165eb4b0344ce"
 }
+const app = initializeApp(firebaseConfig)
+const db = getFirestore(app)
+const siswaCollection = collection(db, "film")
+
+
