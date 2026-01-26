@@ -107,3 +107,33 @@ export async function tambahFilm(data) {
  window.location.href = 'daftar.html'
 }
 
+
+export async function hapusfilm(id){
+  if (!confirm("yakin ingin menghapus data ini?")) return
+  // menghapus dokumen film berdasarkan id
+  await deleteDoc(doc(db,"film",id))
+  
+  // refresh data film
+  await daftarfilm()
+}
+
+// fungsi untuk mengambil data film berdasarkan id
+// agar data ditampilkan di from ubah
+export async function ambildatafilm(id) {
+  const docRef = doc(db,"film",id)
+  const docSnap = await getDoc(docRef)
+  
+  return await docSnap.data()
+}
+
+// fungsi untuk mengubah data film
+export async function ubahdatafilm(id,judul,sinopsis, aktor,) {
+  await updateDoc(doc(db,"film",id),{
+    judul: judul,
+    sinopsis:sinopsis,
+    aktir:aktor
+  })
+  
+  // alihkan ke halaman daftar film 
+  window.location.href = 'daftar.html'
+}
